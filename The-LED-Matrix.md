@@ -1,2 +1,29 @@
-![The LED Matrix](https://cdn-learn.adafruit.com/guides/images/000/000/163/medium800/rgbmatrix.jpg?1448301087)
-[Source: https://cdn-learn.adafruit.com/guides/images/000/000/163/medium800/rgbmatrix.jpg?1448301087]
+![The LED Matrix](https://cdn-learn.adafruit.com/guides/images/000/000/163/medium800/rgbmatrix.jpg?1448301087)  
+[ Image from [Adafruit.com](https://learn.adafruit.com/32x16-32x32-rgb-led-matrix/overview) ]
+
+### The Basics
+
+The alarm clock uses a 16 x 32 pixel LED matrix, sold by Adafruit, as the primary display.
+
+### The Wiring
+
+To power the LED matrix, a separate power source is required, as it requires a minimum of 2A, while the Arduino Uno cannot supply more than 1A. A 4A switching power supply and screw terminal adapter power the matrix, via a jumper cable provided with the matrix.
+
+![Power cables]()
+
+The matrix is connected to the Arduino via a ribbon cable and use 8 digital pins and 4 analog pins, with four matrix pins connected to an Arduino ground pin.
+
+![The matrix pins](https://cdn-learn.adafruit.com/assets/assets/000/023/767/medium640/led_matrix_socket1.png?1426305716)  
+[ Image from [Adafruit.com](https://learn.adafruit.com/32x16-32x32-rgb-led-matrix/new-wiring) ]
+
+### The Sources:
+
+- [LED Matrix](https://www.adafruit.com/product/420)
+- [Screw Terminal Adapter](https://www.adafruit.com/product/368)
+- [Power Supply](https://www.adafruit.com/products/1466)
+- [Adafruit Matrix Documentation](https://learn.adafruit.com/32x16-32x32-rgb-led-matrix/overview)
+    - [Power](https://learn.adafruit.com/32x16-32x32-rgb-led-matrix/powering)
+    - [Wiring](https://learn.adafruit.com/32x16-32x32-rgb-led-matrix/connecting-with-jumper-wires)
+    - [Library Guide](https://learn.adafruit.com/32x16-32x32-rgb-led-matrix/library)
+- [LED Matrix Library](https://github.com/adafruit/RGB-matrix-Panel)
+- [Adafruit GFX Library](https://github.com/adafruit/Adafruit-GFX-Library)
