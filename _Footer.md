@@ -1,2 +1,1 @@
-**Created by:**
-Ryan Sunderhaus
+Created by Ryan Sunderhaus
