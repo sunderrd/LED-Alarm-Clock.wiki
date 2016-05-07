@@ -16,6 +16,10 @@ The matrix is connected to the Arduino via a ribbon cable and use 8 digital pins
 ![The matrix pins](https://cdn-learn.adafruit.com/assets/assets/000/023/767/medium640/led_matrix_socket1.png?1426305716)  
 *[Image from [Adafruit.com](https://learn.adafruit.com/32x16-32x32-rgb-led-matrix/new-wiring)]*
 
+## The Code
+
+To operate the matrix from the Arduino, two libraries provided by Adafruit were used: [RGB Matrix Panel Library](https://github.com/adafruit/RGB-matrix-Panel) and [Adafruit GFX Library](https://github.com/adafruit/Adafruit-GFX-Library). 
+
 ## The Sources:
 
 - [LED Matrix](https://www.adafruit.com/product/420)
