@@ -1,5 +1,5 @@
 ![The LED Matrix](https://cdn-learn.adafruit.com/guides/images/000/000/163/medium800/rgbmatrix.jpg?1448301087)  
-[ Image from [Adafruit.com](https://learn.adafruit.com/32x16-32x32-rgb-led-matrix/overview) ]
+*[Image from [Adafruit.com](https://learn.adafruit.com/32x16-32x32-rgb-led-matrix/overview)]*
 
 ### The Basics
 
