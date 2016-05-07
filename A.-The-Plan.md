@@ -13,10 +13,10 @@ Create an alarm clock, using an Arduino Uno and an LED matrix, with standard ala
 ## The Modes
 
 - Classic digital
+- Analog
 - Pong game
     - Automated game
     - Score acts as time
-- Analog
 - Time set
 - Alarm set
 
