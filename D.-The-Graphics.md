@@ -19,3 +19,22 @@ The GFX library also features other drawing functions, such as drawing and filli
 
 This function only allows for a single color to be used on the whole display at a time, which meets the needs of all display modes, except the analog clock. Therefore, the analog clock uses the GFX functions, and incorporates pixel removal. For more on the analog mode, see [The Modes: Analog](https://github.com/sunderrd/LED-Alarm-Clock/wiki/E.-The-Modes#analog).
 
+Accompanying the `draw()` function are two reset functions, `reset_display()` and `clear_display()`, which clear the values in the array of pixels and set all pixels to black, respectively.
+
+    //--Resets values of graphics globals to 0
+    void reset_display() {
+      for (int i=0; i<32; i++) {
+        y[i] = 0;
+      }
+    }
+
+    //--Clears screen and turns LEDs off
+    void clear_display() {
+      for (int i=0; i<32; i++) {
+        y[i] = 65535;
+      }
+      color = BLACK;
+      draw();
+      reset_display();
+    }
+
