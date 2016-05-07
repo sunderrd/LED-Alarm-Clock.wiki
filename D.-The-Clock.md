@@ -11,7 +11,7 @@ This struct is used to handle the values of two times: the current time (`clk`) 
     Time clk;
     Time alrm;
 
-Using the `mills()` function, the clock is updated 
+Using the `mills()` function, the clock is updated, based on the amount of time (in milliseconds) that have passed since the last time the clock values were updated. When the millisecond count (`clk.ms`) has reached a value of 1000, then the value of the second count is increased and the millisecond count is reset. Similarly, the minute count increases when the second count reaches 60, the hour count is increased when the minute count reaches 60, and the hour count is reset when the hour reaches 24 (representing a 24-hour clock).
 
     //--Updates time values of clk
     void update_time() {
@@ -39,7 +39,7 @@ Using the `mills()` function, the clock is updated
       }
     }
 
-The `update_time()` function is called every cycle of the main loop executed by the Arduino to keep the time up to date.
+The `update_time()` function is called every cycle of the main loop executed by the Arduino to keep the time up to date regularly.
 
 ### Timer
 A timer function was written to allow timing of various elements in the device, without delaying progression of the other functions. The function provides an effective, but not the most efficient solution to creating a timer. Two parameters are passed to the function: `time_length` and `last_value`, which correspond to the length of time the timer will measure and a pointer that points to a global variable that stores the last time in which the timer reached its time limit. The function returns true when the current time, found via the `millis()` function, is greater than the last time at which the timer was "set off" by at least the given length of the timer.
