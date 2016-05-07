@@ -42,7 +42,7 @@ Using the `mills()` function, the clock is updated, based on the amount of time 
 The `update_time()` function is called every cycle of the main loop executed by the Arduino to keep the time up to date regularly.
 
 ### Timer
-A timer function was written to allow timing of various elements in the device, without delaying progression of the other functions. The function provides an effective, but not the most efficient solution to creating a timer. Two parameters are passed to the function: `time_length` and `last_value`, which correspond to the length of time the timer will measure and a pointer that points to a global variable that stores the last time in which the timer reached its time limit. The function returns true when the current time, found via the `millis()` function, is greater than the last time at which the timer was "set off" by at least the given length of the timer.
+A timer function was written to allow timing of various elements in the device, without delaying progression of the other functions. The function provides an effective solution to creating a timer, albeit not the most efficient one. Two parameters are passed to the function: `time_length` and `last_value`, which correspond to the length of time the timer will measure and a pointer that points to a global variable that stores the last time in which the timer reached its time limit. The function returns true when the current time, found via the `millis()` function, is greater than the last time at which the timer was "set off" by at least the given length of the timer.
 
     //--Returns true if time_length has passed since last true value returned
     boolean timer(int timer_length, unsigned long *last_value) {
