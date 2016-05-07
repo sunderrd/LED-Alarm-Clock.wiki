@@ -19,7 +19,9 @@ The GFX library also features other drawing functions, such as drawing and filli
 
 This function only allows for a single color to be used on the whole display at a time, which meets the needs of all display modes, except the analog clock. Therefore, the analog clock uses the GFX functions, and incorporates pixel removal. For more on the analog mode, see [The Modes: Analog](https://github.com/sunderrd/LED-Alarm-Clock/wiki/E.-The-Modes#analog).
 
-Accompanying the `draw()` function are two reset functions, `reset_display()` and `clear_display()`, which clear the values in the array of pixels and set all pixels to black, respectively.
+### Resets
+
+Accompanying the `draw()` function are two reset functions, `reset_display()` and `clear_display()`. The former clears the values in the array of pixels by setting them to all to `0`. The latter resets these values, in addition to setting all pixels to black.
 
     //--Resets values of graphics globals to 0
     void reset_display() {
@@ -38,3 +40,93 @@ Accompanying the `draw()` function are two reset functions, `reset_display()` an
       reset_display();
     }
 
+### Shapes
+
+add pixel
+
+    //--Adds single pixel to global array
+    void add_pixel(int add_x, int add_y) {
+      if (add_x < 32 && add_x >= 0) {
+        y[add_x] |= (1 << add_y);
+      }
+    }
+
+rect
+
+    //--Adds filled rectangle to global array
+    void filled_rect(int left_x, int size_x, int top_y, int size_y) {
+      for (int i=left_x; i<(left_x+size_x); i++) {
+        for (int j=top_y; j<(top_y+size_y); j++) {
+          add_pixel(i, j);
+        }
+      }
+    }
+
+### Numbers
+
+function
+
+    //--Adds number to screen at given position
+    //--Position given as top left coordinate
+    //--Size given as 1 or 2
+    void write_num(int num, int pos_x, int pos_y, byte num_size) {
+      if (num < 10 && num >= 0) {
+        for (int i=0; i<3*num_size; i++) {
+          for (int j=0; j<5*num_size; j++) {
+            if (chars[num].y[i/num_size] & (1<<(j/num_size)))   y[pos_x + i] |= (1 << (pos_y+j));
+          }
+        }
+      }
+    }
+
+header data
+
+    //---Code definining values used to draw numbers---//
+    typedef struct {
+        int y[5];
+    } Number;
+    
+    Number chars[10];
+
+    void chars_setup() { //numbers appear rotated due to bitshift process
+        chars[0].y[0] = 0b11111;
+        chars[0].y[1] = 0b10001;
+        chars[0].y[2] = 0b11111;
+    
+        chars[1].y[0] = 0b00000;
+        chars[1].y[1] = 0b00000;
+        chars[1].y[2] = 0b11111;
+    
+        chars[2].y[0] = 0b11101;
+        chars[2].y[1] = 0b10101;
+        chars[2].y[2] = 0b10111;
+    
+        chars[3].y[0] = 0b10101;
+        chars[3].y[1] = 0b10101;
+        chars[3].y[2] = 0b11111;
+    
+        chars[4].y[0] = 0b00111;
+        chars[4].y[1] = 0b00100;
+        chars[4].y[2] = 0b11111;
+    
+        chars[5].y[0] = 0b10111;
+        chars[5].y[1] = 0b10101;
+        chars[5].y[2] = 0b11101;
+    
+        chars[6].y[0] = 0b11111;
+        chars[6].y[1] = 0b10101;
+        chars[6].y[2] = 0b11101;
+    
+        chars[7].y[0] = 0b00001;
+        chars[7].y[1] = 0b00001;
+        chars[7].y[2] = 0b11111;
+        
+        chars[8].y[0] = 0b11111;
+        chars[8].y[1] = 0b10101;
+        chars[8].y[2] = 0b11111;
+    
+        chars[9].y[0] = 0b10111;
+        chars[9].y[1] = 0b10101;
+        chars[9].y[2] = 0b11111;
+    }
+    //-----------END-------------//
