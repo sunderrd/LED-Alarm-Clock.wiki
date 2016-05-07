@@ -1,4 +1,45 @@
-The primary function to create the device's clock features, including time-keeping and timers, was the Arduino's `mills()` function.
+The primary function to create the device's clock features, including time-keeping and timers, was the Arduino's `mills()` function. To manage the storage of time values on the device, the struct `Time` was defined in the header file.
+
+    //--Time struct; hours in 24 hr format
+    typedef struct {
+        int hour, minute, second, ms;
+    } Time;
+
+This struct is used to handle the values of two times: the current time (`clk`) and the time set for the alarm (`alrm`).
+
+    //--Globals
+    Time clk;
+    Time alrm;
+
+Using the `mills()` function, the clock is updated 
+
+    //--Updates time values of clk
+    void update_time() {
+      unsigned long temp = millis();
+      clk.ms = temp - last_time;
+      
+      if (clk.ms >= 1000) {
+        clk.second++;
+        clk.ms -= 1000;
+        last_time = temp;
+      }
+    
+      if (clk.second >= 60) {
+        clk.minute++;
+        clk.second -= 60;
+      }
+    
+      if (clk.minute >= 60) {
+        clk.hour++;
+        clk.minute -= 60;
+      }
+    
+      if (clk.hour >= 24) {
+        clk.hour -= 24;
+      }
+    }
+
+The `update_time()` function is called every cycle of the main loop executed by the Arduino to keep the time up to date.
 
 ### Timer
 A timer function was written to allow timing of various elements in the device, without delaying progression of the other functions. The function provides an effective, but not the most efficient solution to creating a timer. Two parameters are passed to the function: `time_length` and `last_value`, which correspond to the length of time the timer will measure and a pointer that points to a global variable that stores the last time in which the timer reached its time limit. The function returns true when the current time, found via the `millis()` function, is greater than the last time at which the timer was "set off" by at least the given length of the timer.
