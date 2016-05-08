@@ -43,4 +43,4 @@ When `alarm_sound()` is cued, the piezo buzzer used for the alarm noise is turne
       }
     }
 
-#### [NEXT PAGE: THE END](https://github.com/sunderrd/LED-Alarm-Clock/wiki/J.-The-End)
+#### [NEXT PAGE: THE END](https://github.com/sunderrd/LED-Alarm-Clock/wiki/K.-The-End)
