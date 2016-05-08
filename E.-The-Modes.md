@@ -92,7 +92,7 @@ Because the `ANALOG` mode uses the GFX library without the drawing matrix, the p
       write_hand(true, toRemove, BLUE);
     }
 
-A large part of this function is the use of the `write_hand()` function, which draws the hour and minute hands to the display. Since the hands do move while in this mode, unlike the surrounding circle, so they also must be removed when a new hand position is drawn. To do this, the variable `toRemove` is used, in part with a 1 second timer. This makes the hands remove the last hand and redraw the hand position every second.
+A large part of this function is the use of the `write_hand()` function, which draws the hour and minute hands to the display. Since the hands do move while in this mode, unlike the surrounding circle, so they also must be removed when a new hand position is drawn. To do this, the variable `toRemove` is used, in part with a 1 second `timer`. This makes the hands remove the last hand and redraw the hand position every second.
 
     //--Draws hour and minute hands to screen
     void write_hand(boolean isHour, boolean toRemove, int hand_color) {
@@ -118,31 +118,44 @@ The function calculates the endpoints of the hands by calculating the x and y di
 
 ### Time Set
 
+The `TIME_SET` mode uses the same display function as the `CLASSIC`, `basic_digital()`. The primary difference with the display of this mode lies in the flash of the clock. Each 0.9 seconds the digital clock will flash on or off, using a `timer`. To actually display the flash, the color is simply alternated from `RED` to `BLACK` and vis versa.
+
+    //-Create flash
+    if (timer(900, &last_time_flash)) flash_on = !flash_on;
+    if (flash_on) color = RED;
+    else color = BLACK;
+
+Of course, the other major difference about the `TIME_SET` mode is that the time can be altered with the press of the buttons.
+
+Each press of the buttons also resets the timer and sets the flash to be on, in order to allow the user to immediately see the changes to the time, rather than potentially waiting the short time for the flash to return the clock to a visible state.
+
+    //-Makes changes with buttons
+    if (button_pressed(UP_PIN, &pressed_pointer[UP_POINT])) {
+      clk_set->hour++;
+      last_time_flash = millis();
+      flash_on = true;
+    }
+    if (button_pressed(DOWN_PIN, &pressed_pointer[DOWN_POINT])) {
+      clk_set->hour--;
+      last_time_flash = millis();
+      flash_on = true;
+    }
+    if (button_pressed(RIGHT_PIN, &pressed_pointer[LEFT_POINT])) {
+      clk_set->minute++;
+      last_time_flash = millis();
+      flash_on = true;
+    }
+    if (button_pressed(LEFT_PIN, &pressed_pointer[RIGHT_POINT])) {
+      clk_set->minute--;
+      last_time_flash = millis();
+      flash_on = true;
+    }
+
+l
+
     //--Sets primary time values
     void set_clk(Time *clk_set) {
       basic_digital(*clk_set);
-  
-      //-Makes changes with buttons
-      if (button_pressed(UP_PIN, &pressed_pointer[UP_POINT])) {
-        clk_set->hour++;
-        last_time_flash = millis();
-        flash_on = true;
-      }
-      if (button_pressed(DOWN_PIN, &pressed_pointer[DOWN_POINT])) {
-        clk_set->hour--;
-        last_time_flash = millis();
-        flash_on = true;
-      }
-      if (button_pressed(RIGHT_PIN, &pressed_pointer[LEFT_POINT])) {
-        clk_set->minute++;
-        last_time_flash = millis();
-        flash_on = true;
-      }
-      if (button_pressed(LEFT_PIN, &pressed_pointer[RIGHT_POINT])) {
-        clk_set->minute--;
-        last_time_flash = millis();
-        flash_on = true;
-      }
 
       //-Cycles back when out of bounds
       if (clk_set->hour > HOUR_MAX) clk_set->hour = 0;
@@ -150,10 +163,7 @@ The function calculates the endpoints of the hands by calculating the x and y di
       if (clk_set->minute > MINUTE_MAX) clk_set->minute = 0;
       if (clk_set->minute < 0) clk_set->minute = MINUTE_MAX;
 
-      //-Create flash
-      if (timer(900, &last_time_flash)) flash_on = !flash_on;
-      if (flash_on) color = RED;
-      else color = BLACK;
+      
     }
 
 ##### Alarm Set
