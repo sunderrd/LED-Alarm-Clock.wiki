@@ -57,6 +57,8 @@ After the current mode is determined, the mode must be executed. To do this, the
       reset_display();
     }
 
+The end of each loop resets the values in the drawing matrix via the `reset_display()` function in order to prevent ghosting.
+
 ### Digital
 
 The basic digital display is relatively simple. The color is set to red, and the numbers are written to the drawing matrix, in addition to two small squares, representing the colon seen in between the hour and minute numbers on digital clocks. To write the digits of the hours and minutes, the digits had to be separated from the two-digit values. Unlike many digital clocks, this clock will display a 0 in front of a single-digit hour value. It also displays the time in 24-hour format.
@@ -118,14 +120,14 @@ The function calculates the endpoints of the hands by calculating the x and y di
 
 ### Time Set
 
-The `TIME_SET` mode uses the same display function as the `CLASSIC`, `basic_digital()`. The primary difference with the display of this mode lies in the flash of the clock. Each 0.9 seconds the digital clock will flash on or off, using a `timer`. To actually display the flash, the color is simply alternated from `RED` to `BLACK` and vis versa.
+The `set_clk()` uses the same display function as the `CLASSIC`, `basic_digital()`. The primary difference with the display of this mode lies in the flash of the clock. Each 0.9 seconds the digital clock will flash on or off, using a `timer`. To actually display the flash, the color is simply alternated from `RED` to `BLACK` and vis versa.
 
     //-Create flash
     if (timer(900, &last_time_flash)) flash_on = !flash_on;
     if (flash_on) color = RED;
     else color = BLACK;
 
-Of course, the other major difference about the `TIME_SET` mode is that the time can be altered with the press of the buttons.
+Of course, the other major difference about the `TIME_SET` mode is that the time can be altered with the press of the buttons. Using the `button_pressed()` function, the hour and minute counts of the input clock are changed based on the given button that is pressed.
 
 Each press of the buttons also resets the timer and sets the flash to be on, in order to allow the user to immediately see the changes to the time, rather than potentially waiting the short time for the flash to return the clock to a visible state.
 
@@ -151,19 +153,18 @@ Each press of the buttons also resets the timer and sets the flash to be on, in 
       flash_on = true;
     }
 
-l
+If the values of the input clock overstep their boundaries (0-59 for minutes, 0-23 for hours), then the value is looped back to the other end of the value's range.
 
-    //--Sets primary time values
-    void set_clk(Time *clk_set) {
-      basic_digital(*clk_set);
-
-      //-Cycles back when out of bounds
-      if (clk_set->hour > HOUR_MAX) clk_set->hour = 0;
-      if (clk_set->hour < 0) clk_set->hour = HOUR_MAX;
-      if (clk_set->minute > MINUTE_MAX) clk_set->minute = 0;
-      if (clk_set->minute < 0) clk_set->minute = MINUTE_MAX;
-
-      
-    }
+    //-Cycles back when out of bounds
+    if (clk_set->hour > HOUR_MAX) clk_set->hour = 0;
+    if (clk_set->hour < 0) clk_set->hour = HOUR_MAX;
+    if (clk_set->minute > MINUTE_MAX) clk_set->minute = 0;
+    if (clk_set->minute < 0) clk_set->minute = MINUTE_MAX;
 
 ##### Alarm Set
+
+The function used for the `TIME_SET` mode has a single parameter,  `*clk_set`, which allows the function to be used for either the clk or alrm times, with the same functionality.
+
+    void set_clk(Time *clk_set)
+
+Therefore, to execute the `ALARM_SET` mode, `set_clk(&alrm)` is called.
