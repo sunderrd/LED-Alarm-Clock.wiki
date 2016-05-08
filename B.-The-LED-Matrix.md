@@ -10,6 +10,7 @@ The alarm clock uses a 16 x 32 pixel LED matrix, sold by Adafruit, as the primar
 To power the LED matrix, a separate power source is required, as it requires a minimum of 2A, while the Arduino Uno cannot supply more than 1A. A 4A switching power supply and screw terminal adapter power the matrix, via a jumper cable provided with the matrix.
 
 ![Power cables](https://cdn-learn.adafruit.com/assets/assets/000/002/941/original/led_matrix_power-cable.jpg?1396789224)
+*[Image from [Adafruit](https://learn.adafruit.com/32x16-32x32-rgb-led-matrix/powering)]*
 
 The matrix is connected to the Arduino via a ribbon cable and use 8 digital pins and 4 analog pins, with four matrix pins connected to an Arduino ground pin.
 
