@@ -25,6 +25,14 @@ The matrix is connected to the Arduino via a ribbon cable and use 8 digital pins
 
 To operate the matrix from the Arduino, two libraries provided by Adafruit were used: [RGB Matrix Panel Library](https://github.com/adafruit/RGB-matrix-Panel) and [Adafruit GFX Library](https://github.com/adafruit/Adafruit-GFX-Library).
 
+To use these libraries, the following declaration was made in the header:
+
+    RGBmatrixPanel matrix(A, B, C, CLK, LAT, OE, false);
+
+In addition, to use the `matrix`, the following code had to be included in the main `setup()` function:
+
+    matrix.begin();
+
 The primary function used from the library is the `drawPixel()` function:
 
     matrix.drawPixel(x, y, color);
