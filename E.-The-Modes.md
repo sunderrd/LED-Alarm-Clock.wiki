@@ -168,3 +168,5 @@ The function used for the `TIME_SET` mode has a single parameter,  `*clk_set`, w
     void set_clk(Time *clk_set)
 
 Therefore, to execute the `ALARM_SET` mode, `set_clk(&alrm)` is called.
+
+#### [NEXT PAGE: THE PONG GAME](https://github.com/sunderrd/LED-Alarm-Clock/wiki/F.-The-Pong-Game)
