@@ -1,5 +1,5 @@
 ![The LED Matrix](https://cdn-learn.adafruit.com/guides/images/000/000/163/medium800/rgbmatrix.jpg?1448301087)  
-*[Image from [Adafruit.com](https://learn.adafruit.com/32x16-32x32-rgb-led-matrix/overview)]*
+*[Image from [Adafruit](https://learn.adafruit.com/32x16-32x32-rgb-led-matrix/overview)]*
 
 ### The Basics
 
@@ -15,7 +15,7 @@ To power the LED matrix, a separate power source is required, as it requires a m
 The matrix is connected to the Arduino via a ribbon cable and use 8 digital pins and 4 analog pins, with four matrix pins connected to an Arduino ground pin.
 
 ![The matrix pins](https://cdn-learn.adafruit.com/assets/assets/000/023/767/medium640/led_matrix_socket1.png?1426305716)  
-*[Image from [Adafruit.com](https://learn.adafruit.com/32x16-32x32-rgb-led-matrix/new-wiring)]*
+*[Image from [Adafruit](https://learn.adafruit.com/32x16-32x32-rgb-led-matrix/new-wiring)]*
 
 ## The Code
 
