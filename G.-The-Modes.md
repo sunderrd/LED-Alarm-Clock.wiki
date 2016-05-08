@@ -61,6 +61,8 @@ The end of each loop resets the values in the drawing matrix via the `reset_disp
 
 ### Digital
 
+![Digital Clock]()
+
 The basic digital display is relatively simple. The color is set to red, and the numbers are written to the drawing matrix, in addition to two small squares, representing the colon seen in between the hour and minute numbers on digital clocks. To write the digits of the hours and minutes, the digits had to be separated from the two-digit values. Unlike many digital clocks, this clock will display a 0 in front of a single-digit hour value. It also displays the time in 24-hour format.
 
     //--Displays classic digital clock
@@ -80,6 +82,8 @@ The basic digital display is relatively simple. The color is set to red, and the
 The `basic_digital()` function also takes in the single parameter of a Time (clk or alrm) to be displayed. This allows the displaying of the main clock time on the `CLASSIC` and `TIME_SET` modes, as well as the alarm time on the `ALARM_SET` mode.
 
 ### Analog
+
+![Analog Clock]()
 
 The analog clock mode is the only mode that does not utilize the drawing matrix, and rather uses the functions provided by Adafruit in the [GFX library](https://github.com/adafruit/Adafruit-GFX-Library). `matrix.drawCircle()` and `matrix.drawLine()` were the two library functions used to create the analog clock.
 
