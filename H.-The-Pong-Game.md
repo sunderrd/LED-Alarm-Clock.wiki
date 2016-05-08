@@ -81,3 +81,10 @@ Unlike the basic digital clock, the pong clock does not display unnecessary zero
 
 ### Background Operation
 
+The method of time-keeping in this mode rely on the ball actually moving and scoring to occur. This means that the score wouldn't change while the mode is not being implemented, and therefore the time would not change while it is in other modes. To counter this, a background function, `pong_background()`, is used to update the score while it is in other modes.
+
+    //--Keeps score up to date with clock when in other modes
+    void pong_background() {
+      left_score = clk.hour;
+      right_score = clk.minute;
+    }
