@@ -43,11 +43,11 @@ Additional functions used include:
 
     matrix.drawCircle(center_x, center_y, radius, color);
 
-These functions, provided by Adafruit, write the pixels on top of the previous changes, and therefore can lead to ghosting problems. To solve this, many of the available functions provided by the library were not utilized. For more on the graphics code, see [The Graphics](https://github.com/sunderrd/LED-Alarm-Clock/wiki/F.-The-Graphics)
+These functions, provided by Adafruit, write the pixels on top of the previous changes, and therefore can lead to ghosting problems. To solve this, many of the available functions provided by the library were not utilized. For more on the graphics code, see [The Graphics](https://github.com/sunderrd/LED-Alarm-Clock/wiki/G.-The-Graphics)
 
 ###### For more information on how the LED matrix works, see [How the Matrix Words](https://learn.adafruit.com/32x16-32x32-rgb-led-matrix/how-the-matrix-works).
 
-#### [NEXT PAGE: THE CIRCUIT](https://github.com/sunderrd/LED-Alarm-Clock/wiki/C.-The-Circuit)
+#### [NEXT PAGE: THE CIRCUIT](https://github.com/sunderrd/LED-Alarm-Clock/wiki/D.-The-Circuit)
 
 ## The Sources:
 
