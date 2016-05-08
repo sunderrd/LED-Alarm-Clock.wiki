@@ -8,7 +8,7 @@ Create an alarm clock, using an Arduino Uno and an LED matrix, with standard ala
 - Able to set current time with buttons
 - Alarm can be set and goes off with sound and display alert
 - Snooze button
-- Operating buttons (arrows) for selection and time changing
+- Operating buttons for selection and time changing
 
 ## The Modes
 
