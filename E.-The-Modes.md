@@ -75,6 +75,8 @@ The basic digital display is relatively simple. The color is set to red, and the
       write_num(disp_clock.minute%10, 26, 3, 2);
     }
 
+The `basic_digital()` function also takes in the single parameter of a Time (clk or alrm) to be displayed. This allows the displaying of the main clock time on the `CLASSIC` and `TIME_SET` modes, as well as the alarm time on the `ALARM_SET` mode.
+
 ### Analog
 
 
