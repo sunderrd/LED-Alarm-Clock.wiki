@@ -92,7 +92,7 @@ Because the `ANALOG` mode uses the GFX library without the drawing matrix, the p
       write_hand(true, toRemove, BLUE);
     }
 
-A large part of this function is the use of the `write_hand()` function, which draws the hour and minute hands to the display. Since the hands do move while in this mode, unlike the surrounding circle, 
+A large part of this function is the use of the `write_hand()` function, which draws the hour and minute hands to the display. Since the hands do move while in this mode, unlike the surrounding circle, so they also must be removed when a new hand position is drawn. To do this, the variable `toRemove` is used, in part with a 1 second timer. This makes the hands remove the last hand and redraw the hand position every second.
 
     //--Draws hour and minute hands to screen
     void write_hand(boolean isHour, boolean toRemove, int hand_color) {
@@ -114,9 +114,7 @@ A large part of this function is the use of the `write_hand()` function, which d
       matrix.drawLine(ANALOG_CENTER_X, ANALOG_CENTER_Y, hand_x, hand_y, hand_color);
     }
 
-##### Analog Prep Mode
-
-
+The function calculates the endpoints of the hands by calculating the x and y distances from the center of the clock to the end of the hand, based on the angular value of the time relative to its maximum (min out of 60 and hour out of 12, * 2π).
 
 ### Time Set
 
