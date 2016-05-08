@@ -2,9 +2,75 @@ The pong game mode of the alarm clock provides a unique way of displaying the cu
 
 ![Pong game]()
 
+    //--Controls aspects of pong method
+    //--Should be called during pong mode
+    void pong_master() {
+      color = YELLOW;
+  
+      if (timer(PONG_FRAME_RATE, &last_pong_time)) {
+        move_ball();
+        move_paddle();
+      }
+
+      //-Write everything
+      add_pixel(ball_x, ball_y);
+      filled_rect(1, 1, left_pad, 4);
+      filled_rect(30, 1, right_pad, 4);
+      write_score();
+    }
+
 ### Moving the Ball
 
+The `move_ball()` function handles the movement of the ball, as well as the reseting of the ball and the score increases when the ball goes past a paddle on either end.
 
+*vars*
+
+Each time the function is called, the ball is moved one pixel forward in the direction specified by the `move_x` and `move_y` variables.
+
+    //-Move ball one pixel
+    ball_x += move_x;
+    ball_y += move_y;
+
+When the ball hits the top or bottom edges of the playing field, the the vertical movement direction is changed.
+
+    //-Vertical bounce
+    if (ball_y <= 5 || ball_y >= 15) move_y = -1*move_y;
+
+a
+
+    //-Bounce off paddle
+    if (ball_x == 1 && ball_y >= left_pad && ball_y <= left_pad+3) {
+      move_x = 1;
+      ball_x += 2*move_x;
+    }
+    if (ball_x == 30 && ball_y >= right_pad && ball_y <= right_pad+3) {
+      move_x = -1;
+      ball_x += 2*move_x;
+    }
+
+a
+
+    //-Respond when ball goes out of bounds
+    if (ball_x < 0) {
+      ball_x = BALL_X_START;
+      ball_y = BALL_Y_START;
+      move_x = 1;
+      move_y = 1;
+      right_score++;
+    }
+    if (ball_x > 31) {
+      ball_x = BALL_X_START;
+      ball_y = BALL_Y_START;
+      move_x = 1;
+      move_y = 1;
+      left_score++;
+    }
+
+a
+
+    //-Reset score when exceeds time maxes
+    if (left_score > 24) left_score = 1;
+    if (right_score > 59) right_score = 0;
 
 ### Moving the Paddles
 
