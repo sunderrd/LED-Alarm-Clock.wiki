@@ -133,4 +133,4 @@ The arrangement of each pixel needs to be defined for each of the possible digit
     }
     //-----------END-------------//
 
-#### [NEXT PAGE: THE MODES](https://github.com/sunderrd/LED-Alarm-Clock/wiki/E.-The-Modes)
+#### [NEXT PAGE: THE MODES](https://github.com/sunderrd/LED-Alarm-Clock/wiki/G.-The-Modes)
