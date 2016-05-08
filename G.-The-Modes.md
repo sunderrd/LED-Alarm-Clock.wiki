@@ -18,7 +18,7 @@ To switch between the various modes, the function `mode_select()` is utilized. T
       if (mode > 6 && mode != BONUS) mode = 1; //loops back to beginning of roulette
     }
 
-After the current mode is determined, the mode must be executed. To do this, the `execute_mode()` function uses a switch statement to call the functions from the given modes, in addition to the `draw()` function when necessary (all modes except `ANALOG`). The function also handles the use of the `pong_background()` function, describe in [The Pong Game](https://github.com/sunderrd/LED-Alarm-Clock/wiki/F.-The-Pong-Game).
+After the current mode is determined, the mode must be executed. To do this, the `execute_mode()` function uses a switch statement to call the functions from the given modes, in addition to the `draw()` function when necessary (all modes except `ANALOG`). The function also handles the use of the `pong_background()` function, describe in [The Pong Game: Background Operation](https://github.com/sunderrd/LED-Alarm-Clock/wiki/H.-The-Pong-Game#background-operation).
 
     //--Executes given functions for each mode
     //--Calls display write function to modify y[]
