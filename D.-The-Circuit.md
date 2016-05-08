@@ -3,7 +3,7 @@
 The LED matrix, 7 push buttons, and piezo speaker are all wired to the Arduino Uno. The LED matrix connects to 8 digital pins (2-9) and 4 analog in pins (A0-A3) as described in [The LED Matrix: The Wiring](https://github.com/sunderrd/LED-Alarm-Clock/wiki/C.-The-LED-Matrix#the-wiring) and [LED Matrix: Connecting With Jumper Wires](https://learn.adafruit.com/32x16-32x32-rgb-led-matrix/connecting-with-jumper-wires), with the following pin definitions:
 
      //--Pins
-     #define CLK 8  // MUST be on PORTB! (Use pin 11 on Mega)
+     #define CLK 8
      #define LAT A3
      #define OE  9
      #define A   A0
