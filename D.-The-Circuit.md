@@ -27,4 +27,6 @@ The piezo speaker is connected to pin 10 and uses the Arduino's built-in functio
 ![Schematic](https://github.com/sunderrd/LED-Alarm-Clock/blob/master/Images/Schematic.png)  
 *[Schematic including the push buttons and piezo speaker]*
 
+**Note:** The above schematic only shows the push buttons and piezo speaker. All other analog input pins and digital I/O pins are connected to the ribbon cable that is attached to the LED matrix.
+
 #### [NEXT PAGE: THE CLOCK](https://github.com/sunderrd/LED-Alarm-Clock/wiki/E.-The-Clock)
