@@ -64,8 +64,7 @@ Another helper function was the `filled_rect()` function. This function adds val
 
 ### Numbers
 
-Since one of the primary functions of an alarm clock is to display the time, one could say that displaying numbers is a slightly important aspect of its design. In this design, the function `write_num()` will add a number 0-9 to the drawing matrix.  
-*Note: If a number that is not in the range of 0-9, nothing will be displayed. This implies that when using this function on double-digit numbers, they must be modified to display each digit individually.*
+Since one of the primary functions of an alarm clock is to display the time, one could say that displaying numbers is a slightly important aspect of its design. In this design, the function `write_num()` will add a number 0-9 to the drawing matrix. *Note: If a number that is not in the range of 0-9, nothing will be displayed. This implies that when using this function on double-digit numbers, they must be modified to display each digit individually.*
 
 The function takes parameters for the number being displayed, the x and y coordinates of the top left pixel of the desired location of the number, and a size of 1 or 2. A size 1 number has width of 3 and height of 5 pixels, while a size 2 has a width of 6 and height of 10 pixels.
 
