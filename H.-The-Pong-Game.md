@@ -23,7 +23,10 @@ The pong game mode of the alarm clock provides a unique way of displaying the cu
 
 The `move_ball()` function handles the movement of the ball, as well as the reseting of the ball and the score increases when the ball goes past a paddle on either end.
 
-*vars*
+Four variables track the position and movement of the ball:
+
+    int ball_x, ball_y;
+    int move_x, move_y;
 
 Each time the function is called, the ball is moved one pixel forward in the direction specified by the `move_x` and `move_y` variables.
 
@@ -36,7 +39,7 @@ When the ball hits the top or bottom edges of the playing field, the the vertica
     //-Vertical bounce
     if (ball_y <= 5 || ball_y >= 15) move_y = -1*move_y;
 
-a
+The ball also has to bounce off the paddles when it comes into contact. To handle this, the ball is set to change directions and be moved two spaces away from the paddle if it moves *into* the paddle. This simulates the bouncing effect and simplifies the need to calculate the positions of the ball needed to make changes while the ball is next to the paddle in the manner that the vertical bounce takes when next to the edge of the screen.
 
     //-Bounce off paddle
     if (ball_x == 1 && ball_y >= left_pad && ball_y <= left_pad+3) {
@@ -48,7 +51,7 @@ a
       ball_x += 2*move_x;
     }
 
-a
+Of course, the real changes are made when the ball goes out of bounds on the left and right edges of the screen. Anytime this occurs, the ball position is reset to its original starting position, as defined in the header, and the direction of movement is set to be all positive (moving toward the bottom right). In addition, when this occurs, the respective score is increased (the score on the side opposite the ball's departure from the screen).
 
     //-Respond when ball goes out of bounds
     if (ball_x < 0) {
@@ -66,15 +69,20 @@ a
       left_score++;
     }
 
-a
+Lastly, the score is kept within the bounds of standard time, resetting either value to zero if it exceeds the maximum value of the time element (when the hours reach 24, they resets to zero; when the minutes reach 60, they resets to zero).
 
     //-Reset score when exceeds time maxes
-    if (left_score > 24) left_score = 1;
+    if (left_score > 23) left_score = 0;
     if (right_score > 59) right_score = 0;
 
 ### Moving the Paddles
 
 Since the purpose of this display mode is to show the time in the form of the pong score, the paddles have to be able to move based on the time. Most of the time, they should be able to hit the ball back, and only miss when their corresponding score needs to increase due to a change in the current time. The `pong_master()` calls for the control of the paddles using `move_paddle()`.
+
+The paddles have similar variables to the ball, but they are exclusively related to the y position, as the x position always remains the same:
+
+    int left_pad, right_pad;
+    int left_pad_move, right_pad_move;
 
 In `move_paddle()`, the paddles are left stationary whenever the ball is moving away from them, and they only move if the ball is approaching their side. So long as the time and score match up, the paddle will move toward the ball. If not, the paddle will move to the bottom of the screen, unless the ball is going to bounce off the paddle in that position, in which case the paddle will move to the top of the screen.
 
