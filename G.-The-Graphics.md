@@ -147,4 +147,4 @@ Since the display can only practically use the lowest-brightness colors for this
     const int WHITE = matrix.Color333(1,1,1);
     const int PURPLE = matrix.Color333(1,0,1);
 
-#### [NEXT PAGE: THE MODES](https://github.com/sunderrd/LED-Alarm-Clock/wiki/G.-The-Modes)
+#### [NEXT PAGE: THE MODES](https://github.com/sunderrd/LED-Alarm-Clock/wiki/H.-The-Modes)
