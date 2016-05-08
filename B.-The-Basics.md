@@ -1,11 +1,15 @@
 ### Parts
 
-Parts | Cost
+Component | Cost
 ---|---
-Arduino Uno | $
+Arduino Uno | $14.95
 LED Matrix | $24.95
 Screw Terminal Adapter | $2.00
 4A Switching Power Supply | $14.95
-Piezo Buzzer | $
-7 Push Buttons | $
-***Total Cost*** | $
+Piezo Buzzer | ~$0.25
+7 Push Buttons | ~$0.44
+7 10kΩ Resistors | ~$0.35
+2 Breadboards | $7.49
+Over 30 Hours of My Time | *Priceless*
+***Total Cost*** | ~$65.38
+
