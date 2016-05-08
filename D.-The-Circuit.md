@@ -1,6 +1,6 @@
 stuff
 
-[image]
+![Schematic](https://github.com/sunderrd/LED-Alarm-Clock/blob/master/Images/Schematic.png)
 
      //--Pins
      #define CLK 8  // MUST be on PORTB! (Use pin 11 on Mega)
