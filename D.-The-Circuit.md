@@ -20,6 +20,8 @@ The push buttons are connected to the Arduino using five digital I/O pins (0-1 a
     #define MODE_PIN    12
     #define SNOOZE_PIN  A5
 
+The push buttons are connected to 5V at one terminal, and to the I/O pin, as well as to ground through a 10kΩ resistor at the other terminal. The resistor is included to act as a pull-down resistor to prevent incorrect reads of a `HIGH` value instead of `LOW` when the button is not pushed.
+
 The piezo speaker is connected to pin 10 and uses the Arduino's built-in functionality to allow tones via PWM.
 
 ![Schematic](https://github.com/sunderrd/LED-Alarm-Clock/blob/master/Images/Schematic.png)  
