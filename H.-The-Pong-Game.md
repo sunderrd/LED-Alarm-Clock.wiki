@@ -88,3 +88,5 @@ The method of time-keeping in this mode rely on the ball actually moving and sco
       left_score = clk.hour;
       right_score = clk.minute;
     }
+
+The function is called by the `execute_mode()` function when `mode != PONG`.
