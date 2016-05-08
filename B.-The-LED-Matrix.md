@@ -23,9 +23,23 @@ The matrix is connected to the Arduino via a ribbon cable and use 8 digital pins
 
 ## The Code
 
-To operate the matrix from the Arduino, two libraries provided by Adafruit were used: [RGB Matrix Panel Library](https://github.com/adafruit/RGB-matrix-Panel) and [Adafruit GFX Library](https://github.com/adafruit/Adafruit-GFX-Library). 
+To operate the matrix from the Arduino, two libraries provided by Adafruit were used: [RGB Matrix Panel Library](https://github.com/adafruit/RGB-matrix-Panel) and [Adafruit GFX Library](https://github.com/adafruit/Adafruit-GFX-Library).
 
-###### For more information on how the LED MATRIX works, see [How the Matrix Words](https://learn.adafruit.com/32x16-32x32-rgb-led-matrix/how-the-matrix-works).
+The primary function used from the library is the `drawPixel()` function:
+
+    matrix.drawPixel(x, y, color);
+
+Additional functions used include:
+
+    matrix.drawLine(x1, y1, x2, y2, color);
+
+    matrix.drawCircle(center_x, center_y, radius, color);
+
+These functions, provided by Adafruit, write the pixels on top of the previous changes, and therefore can lead to ghosting problems. To solve this, many of the available functions provided by the library were not utilized. For more on the graphics code, see [The Graphics](https://github.com/sunderrd/LED-Alarm-Clock/wiki/F.-The-Graphics)
+
+###### For more information on how the LED matrix works, see [How the Matrix Words](https://learn.adafruit.com/32x16-32x32-rgb-led-matrix/how-the-matrix-works).
+
+#### [NEXT PAGE: THE CIRCUIT](https://github.com/sunderrd/LED-Alarm-Clock/wiki/C.-The-Circuit)
 
 ## The Sources:
 
