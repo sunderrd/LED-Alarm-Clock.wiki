@@ -10,7 +10,7 @@ The pong game mode of the alarm clock provides a unique way of displaying the cu
 
 Since the purpose of this display mode is to show the time in the form of the pong score, the paddles have to be able to move based on the time. Most of the time, they should be able to hit the ball back, and only miss when their corresponding score needs to increase due to a change in the current time. The `pong_master()` calls for the control of the paddles using `move_paddle()`.
 
-In `move_paddle()`, the paddles are left stationary whenever the ball is moving away from them, and they only move if the ball is approaching their side.
+In `move_paddle()`, the paddles are left stationary whenever the ball is moving away from them, and they only move if the ball is approaching their side. So long as the time and score match up, the paddle will move toward the ball. If not, the paddle will move to the bottom of the screen, unless the ball is going to bounce off the paddle in that position, in which case the paddle will move to the top of the screen.
 
     //-Move left paddle
     if (move_x < 0) {
@@ -46,7 +46,15 @@ In `move_paddle()`, the paddles are left stationary whenever the ball is moving 
       right_pad += right_pad_move;
     }
 
-a
+To keep the paddle from moving out of bounds, the following code is included in `move_paddle()` to relocate the paddle to sitting on the edge of the screen if it is moved out of bounds:
+
+    //-Keep paddles in bounds
+    if (left_pad < 5) left_pad = 5;
+    if (left_pad > 12) left_pad = 12;
+    if (right_pad < 5) right_pad = 5;
+    if (right_pad > 12) right_pad = 12;
+
+One drawback to this method of incrementing the score in this mode is that the time is not exact, as the paddle will not begin to miss the ball until *after* the time has changed. It also causes the time change on the hours to be off by slightly more, as both the left and right scores are then incorrect and whichever direction the ball is moving will be the side that misses the ball. Therefore, the paddle could miss on the right and the hour could increase, while the minute count remains at 59 until the ball resets and misses on the left also.
 
 ### Score
 
@@ -72,3 +80,4 @@ To display the score, the `write_score()` function prints the numbers using the 
 Unlike the basic digital clock, the pong clock does not display unnecessary zeros (i.e. "02" has an unnecessary zero and "2" does not).
 
 ### Background Operation
+
