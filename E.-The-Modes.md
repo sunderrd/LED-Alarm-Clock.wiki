@@ -59,7 +59,21 @@ After the current mode is determined, the mode must be executed. To do this, the
 
 ### Digital
 
+The basic digital display is relatively simple. The color is set to red, and the numbers are written to the drawing matrix, in addition to two small squares, representing the colon seen in between the hour and minute numbers on digital clocks. To write the digits of the hours and minutes, the digits had to be separated from the two-digit values. Unlike many digital clocks, this clock will display a 0 in front of a single-digit hour value. It also displays the time in 24-hour format.
 
+    //--Displays classic digital clock
+    void basic_digital(Time disp_clock) {
+      color = RED;
+  
+      write_num(disp_clock.hour/10, 0, 3, 2);
+      write_num(disp_clock.hour%10, 7, 3, 2);
+  
+      filled_rect(15, 2, 5, 2);
+      filled_rect(15, 2, 9, 2);
+  
+      write_num(disp_clock.minute/10, 19, 3, 2);
+      write_num(disp_clock.minute%10, 26, 3, 2);
+    }
 
 ### Analog
 
@@ -71,7 +85,42 @@ After the current mode is determined, the mode must be executed. To do this, the
 
 ### Time Set
 
+    //--Sets primary time values
+    void set_clk(Time *clk_set) {
+      basic_digital(*clk_set);
+  
+      //-Makes changes with buttons
+      if (button_pressed(UP_PIN, &pressed_pointer[UP_POINT])) {
+        clk_set->hour++;
+        last_time_flash = millis();
+        flash_on = true;
+      }
+      if (button_pressed(DOWN_PIN, &pressed_pointer[DOWN_POINT])) {
+        clk_set->hour--;
+        last_time_flash = millis();
+        flash_on = true;
+      }
+      if (button_pressed(RIGHT_PIN, &pressed_pointer[LEFT_POINT])) {
+        clk_set->minute++;
+        last_time_flash = millis();
+        flash_on = true;
+      }
+      if (button_pressed(LEFT_PIN, &pressed_pointer[RIGHT_POINT])) {
+        clk_set->minute--;
+        last_time_flash = millis();
+        flash_on = true;
+      }
 
+      //-Cycles back when out of bounds
+      if (clk_set->hour > HOUR_MAX) clk_set->hour = 0;
+      if (clk_set->hour < 0) clk_set->hour = HOUR_MAX;
+      if (clk_set->minute > MINUTE_MAX) clk_set->minute = 0;
+      if (clk_set->minute < 0) clk_set->minute = MINUTE_MAX;
+
+      //-Create flash
+      if (timer(900, &last_time_flash)) flash_on = !flash_on;
+      if (flash_on) color = RED;
+      else color = BLACK;
+    }
 
 ##### Alarm Set
-
