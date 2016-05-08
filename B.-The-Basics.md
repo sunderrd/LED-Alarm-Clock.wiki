@@ -11,5 +11,10 @@ Piezo Buzzer | ~$0.25
 7 10kΩ Resistors | ~$0.35
 2 Breadboards | $7.49
 Over 30 Hours of My Time | *Priceless*
-***Total Cost*** | ~$65.38
+**Total Cost** | **~$65.38**
 
+### Safety Notes
+
+Do not connect the 4A supply for the LED matrix to the Arduino's power port. It may cause damage to the Arduino.
+
+Prior to plugging in the power supply, be sure the cables connected to the screw terminal are not touching and are covered in electrical tape.
