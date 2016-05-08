@@ -18,3 +18,5 @@ Over 30 Hours of My Time | *Priceless*
 Do not connect the 4A supply for the LED matrix to the Arduino's power port. It may cause damage to the Arduino.
 
 Prior to plugging in the power supply, be sure the cables connected to the screw terminal are not touching and are covered in electrical tape.
+
+#### [NEXT PAGE: THE LED MATRIX](https://github.com/sunderrd/LED-Alarm-Clock/wiki/C.-The-LED-Matrix)
