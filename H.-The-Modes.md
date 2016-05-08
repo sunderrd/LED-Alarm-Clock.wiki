@@ -61,7 +61,7 @@ The end of each loop resets the values in the drawing matrix via the `reset_disp
 
 ### Digital
 
-![Digital Clock]()
+![Digital Clock](https://github.com/sunderrd/LED-Alarm-Clock/blob/master/Images/Digital.png)
 
 The basic digital display is relatively simple. The color is set to red, and the numbers are written to the drawing matrix, in addition to two small squares, representing the colon seen in between the hour and minute numbers on digital clocks. To write the digits of the hours and minutes, the digits had to be separated from the two-digit values. Unlike many digital clocks, this clock will display a 0 in front of a single-digit hour value. It also displays the time in 24-hour format.
 
