@@ -2,7 +2,8 @@ Since the LED matrix requires so many digital I/O pins to be operated, two of th
 
     #define ANALOG_MAX 200
 
-    //--Allows for digital read of analog input pin
+    //--Creates universal button read function
+    //----for both analog and digital pins
     boolean read_button(int pin) {
       if (pin == ALM_ON_PIN || pin == SNOOZE_PIN) return (analogRead(pin) > ANALOG_MAX);
       else return digitalRead(pin);
@@ -20,10 +21,9 @@ In addition, the push buttons being used are not debounced. Therefore a software
       return pressed;
     }
 
+The two functions created above create a more uniform and accurate reading of the button inputs; however, the pair return true values whenever the buttons are pressed, rather than a single time when the button is either pressed or released, as would be necessary by the alarm clock. To handle this, the `button_pressed()` function was created to return true only once when the button is released.
 
-
-    //--Creates universal button read function
-    //----for both analog and digital pins
+    //--Returns true once when button is released
     boolean button_pressed(int pin, boolean *button_on) {
       if (read_button(pin)) *button_on = true;
       if (*button_on && !read_button(pin)) {
@@ -31,3 +31,14 @@ In addition, the push buttons being used are not debounced. Therefore a software
         return true;
       } else return false;
     }
+
+The function uses a parameter, `*button_on` that is part of a global array of booleans, boolean `pressed_pointer[7]`, with each index corresponding to a different button. These indices are defined in the header as the following:
+
+    //--Pointer array values
+    #define UP_POINT      1
+    #define LEFT_POINT    5
+    #define DOWN_POINT    0
+    #define RIGHT_POINT   6
+    #define ALM_ON_POINT  4
+    #define MODE_POINT    2
+    #define SNOOZE_POINT  3
