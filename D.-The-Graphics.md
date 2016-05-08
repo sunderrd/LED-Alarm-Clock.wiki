@@ -42,7 +42,7 @@ Accompanying the `draw()` function are two reset functions, `reset_display()` an
 
 ### Shapes
 
-add pixel
+One helper function that was included was the `add_pixel()` function, which allows the addition of a single pixel into the array of pixels to be drawn easily, given an x and y coordinate of the new pixel to be added.
 
     //--Adds single pixel to global array
     void add_pixel(int add_x, int add_y) {
@@ -51,7 +51,7 @@ add pixel
       }
     }
 
-rect
+Another helper function was the `filled_rect()` function. This function adds values to the drawing array that correspond to a filled rectangle, given the top left x and y values as well as the size of the rectangle in the x and y directions. The function utilizes the `add_pixel()` function mentioned above.
 
     //--Adds filled rectangle to global array
     void filled_rect(int left_x, int size_x, int top_y, int size_y) {
