@@ -12,7 +12,7 @@ Since the purpose of this display mode is to show the time in the form of the po
 
 In `move_paddle()`, the paddles are left stationary whenever the ball is moving away from them, and they only move if the ball is approaching their side.
 
-  //-Move left paddle
+    //-Move left paddle
     if (move_x < 0) {
       if (clk.minute == right_score) {
         if (left_pad+1 > ball_y) left_pad_move = -1;
