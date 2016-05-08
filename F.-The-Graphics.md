@@ -133,4 +133,18 @@ The arrangement of each pixel needs to be defined for each of the possible digit
     }
     //-----------END-------------//
 
+### Colors
+
+Since the display can only practically use the lowest-brightness colors for this project, the 8 available colors were defined in the header as constants:
+
+    //--Colors
+    const int BLACK = matrix.Color333(0,0,0);
+    const int YELLOW = matrix.Color333(1,1,0);
+    const int RED = matrix.Color333(1,0,0);
+    const int BLUE = matrix.Color333(0,0,1);
+    const int GREEN = matrix.Color333(0,1,0);
+    const int AQUA = matrix.Color333(0,1,1);
+    const int WHITE = matrix.Color333(1,1,1);
+    const int PURPLE = matrix.Color333(1,0,1);
+
 #### [NEXT PAGE: THE MODES](https://github.com/sunderrd/LED-Alarm-Clock/wiki/G.-The-Modes)
