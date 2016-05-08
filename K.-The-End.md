@@ -1,8 +1,10 @@
 ### The Results
 
-The alarm clock succeeds in achieving all the primary goals originally set by this project. All the functions work and operate properly. However, a few changes could be made to make the project more practical.
+The alarm clock succeeds in achieving all the primary goals originally set by this project. All the functions work and operate properly.
 
 [Click to view a demo of the project in use]()
+
+However, a few changes could be made to make the project more practical.
 
 Firstly, as previously mentioned, the display is extremely bright, which makes it somewhat impractical as an alarm clock screen, as alarm clocks are typically used in a dark room while the user is sleeping (or at least attempting to). In this project, the dimmest setting was used to try to counter this issue; however, it still remains slightly problematic and a different display would be more practical for actual use.
 
