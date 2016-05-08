@@ -169,4 +169,4 @@ The method of time-keeping in this mode rely on the ball actually moving and sco
 
 The function is called by the `execute_mode()` function when `mode != PONG`.
 
-[NEXT PAGE: THE ALARM](https://github.com/sunderrd/LED-Alarm-Clock/wiki/I.-Alarm)
+#### [NEXT PAGE: THE ALARM](https://github.com/sunderrd/LED-Alarm-Clock/wiki/I.-Alarm)
