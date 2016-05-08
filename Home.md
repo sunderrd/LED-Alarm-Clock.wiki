@@ -1,4 +1,4 @@
-![Final product]()
+![Final product](https://github.com/sunderrd/LED-Alarm-Clock/blob/master/Images/Final_Product.png)
 
 ### Contents
 [A. The Plan](https://github.com/sunderrd/LED-Alarm-Clock/wiki/A.-The-Plan)  
