@@ -1,6 +1,6 @@
 The pong game mode of the alarm clock provides a unique way of displaying the current time. The matrix displays an automated game of pong, in which the score of the game represents the current time.
 
-![Pong game](https://github.com/sunderrd/LED-Alarm-Clock/blob/master/Images/Pong.png)
+![Pong game](https://github.com/sunderrd/LED-Alarm-Clock/blob/master/Images/Pong-1.JPG)
 
 The `PONG` mode is driven by the `pong_master()` function. Through this function, the ball and paddles are moved by calling their respective functions when a timer of length equal to `PONG_FRAME_RATE`, defined as 250 in the header, returns true. By using this timer, the movements of the elements on the screen are kept at a reasonable speed and look more like the classic game that the clock is based on.
 
