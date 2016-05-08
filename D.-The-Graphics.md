@@ -64,7 +64,10 @@ Another helper function was the `filled_rect()` function. This function adds val
 
 ### Numbers
 
-function
+Since one of the primary functions of an alarm clock is to display the time, one could say that displaying numbers is a slightly important aspect of its design. In this design, the function `write_num()` will add a number 0-9 to the drawing matrix.  
+*Note: If a number that is not in the range of 0-9, nothing will be displayed. This implies that when using this function on double-digit numbers, they must be modified to display each digit individually.*
+
+The function takes parameters for the number being displayed, the x and y coordinates of the top left pixel of the desired location of the number, and a size of 1 or 2. A size 1 number has width of 3 and height of 5 pixels, while a size 2 has a width of 6 and height of 10 pixels.
 
     //--Adds number to screen at given position
     //--Position given as top left coordinate
@@ -79,7 +82,7 @@ function
       }
     }
 
-header data
+The arrangement of each pixel needs to be defined for each of the possible digits. To do this, an array of ints corresponding to the rows of columns of the digits is contained in a struct called `Number`, similar to the drawing array used for the main graphics. An array of 10 `Number`s called `chars[]` is then used to store the data for each digit. The values for each of these are assigned during the `setup()` process, with the `chars_setup()` function. All of these are defined in the header file.
 
     //---Code definining values used to draw numbers---//
     typedef struct {
