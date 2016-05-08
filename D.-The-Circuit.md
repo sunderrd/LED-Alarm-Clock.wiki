@@ -18,3 +18,5 @@ stuff
      #define ALM_ON_PIN  A4
      #define MODE_PIN    12
      #define SNOOZE_PIN  A5
+
+#### [NEXT PAGE: THE CLOCK](https://github.com/sunderrd/LED-Alarm-Clock/wiki/E.-The-Clock)
