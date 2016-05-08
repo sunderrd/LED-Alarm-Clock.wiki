@@ -2,6 +2,10 @@ The pong game mode of the alarm clock provides a unique way of displaying the cu
 
 ![Pong game]()
 
+The `PONG` mode is driven by the `pong_master()` function. Through this function, the ball and paddles are moved by calling their respective functions when a timer of length equal to `PONG_FRAME_RATE`, defined as 250 in the header, returns true. By using this timer, the movements of the elements on the screen are kept at a reasonable speed and look more like the classic game that the clock is based on.
+
+Following the repositioning of the ball and paddle elements, the `pong_master()` function calls the `add_pixel()` and `filled_rect()` functions to add the ball and paddles, respectively, to the drawing matrix, as well as the digits representing the scores via `write_score()`.
+
     //--Controls aspects of pong method
     //--Should be called during pong mode
     void pong_master() {
