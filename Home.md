@@ -1,3 +1,5 @@
+![Final product]()
+
 ### Contents
 [A. The Plan](https://github.com/sunderrd/LED-Alarm-Clock/wiki/A.-The-Plan)  
 [B. The Basics](https://github.com/sunderrd/LED-Alarm-Clock/wiki/B.-The-Basics)  
