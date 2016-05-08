@@ -43,4 +43,4 @@ The function uses a parameter, `*button_on` that is part of a global array of bo
     #define MODE_POINT    2
     #define SNOOZE_POINT  3
 
-#### [NEXT PAGE: THE GRAPHICS](https://github.com/sunderrd/LED-Alarm-Clock/wiki/F.-The-Graphics)
+#### [NEXT PAGE: THE GRAPHICS](https://github.com/sunderrd/LED-Alarm-Clock/wiki/G.-The-Graphics)
