@@ -83,7 +83,7 @@ The `basic_digital()` function also takes in the single parameter of a Time (clk
 
 ### Analog
 
-![Analog Clock]()
+![Analog Clock](https://github.com/sunderrd/LED-Alarm-Clock/blob/master/Images/Analog.png)
 
 The analog clock mode is the only mode that does not utilize the drawing matrix, and rather uses the functions provided by Adafruit in the [GFX library](https://github.com/adafruit/Adafruit-GFX-Library). `matrix.drawCircle()` and `matrix.drawLine()` were the two library functions used to create the analog clock.
 
