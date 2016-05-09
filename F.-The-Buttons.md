@@ -1,4 +1,4 @@
-![Buttons](https://github.com/sunderrd/LED-Alarm-Clock/blob/master/Images/Buttons.png)
+![Buttons](https://github.com/sunderrd/LED-Alarm-Clock/blob/master/Images/Buttons.JPG)
 
 Since the LED matrix requires so many digital I/O pins to be operated, two of the buttons had to be relocated to two of the analog in pins on the Arduino. To handle the split of some buttons being read via digital input and others via analog input, the `read_button()` function was created as a universal button-reading function. For the two analog pins, a threshold was set, and any input voltage above that was read as a `HIGH` value.
 
