@@ -135,7 +135,7 @@ The arrangement of each pixel needs to be defined for each of the possible digit
 
 ### Colors
 
-Since the display can only practically use the lowest-brightness colors for this project, the 8 available colors were defined in the header as constants:
+The LED matrix is extremely bright when powered at full capacity, even for the darkest colors. This makes it impractical to use high-brightness colors, as alarm clock are often expected to function in the dark. Therefore, since the display can only practically use the lowest-brightness colors for this project, the 8 available colors were defined in the header as constants:
 
     //--Colors
     const int BLACK = matrix.Color333(0,0,0);
