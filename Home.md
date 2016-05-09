@@ -2,7 +2,7 @@
 
 ![Final product](https://github.com/sunderrd/LED-Alarm-Clock/blob/master/Images/Final_Product.JPG)
 
-### Contents
+## Contents
 [A. The Plan](https://github.com/sunderrd/LED-Alarm-Clock/wiki/A.-The-Plan)  
 [B. The Basics](https://github.com/sunderrd/LED-Alarm-Clock/wiki/B.-The-Basics)  
 [C. The LED Matrix](https://github.com/sunderrd/LED-Alarm-Clock/wiki/C.-The-LED-Matrix)  
