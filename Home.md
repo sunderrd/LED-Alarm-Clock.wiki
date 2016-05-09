@@ -1,3 +1,5 @@
+# LED Alarm Clock
+
 ![Final product](https://github.com/sunderrd/LED-Alarm-Clock/blob/master/Images/Final_Product.JPG)
 
 ### Contents
